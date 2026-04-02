@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Course Details - NPTEL Vault</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .header-gradient {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .step-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .highlight {
+            background: #d1fae5;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+
+        .code-block {
+            background: #1f2937;
+            color: #e5e7eb;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+
+        .tip {
+            background: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 12px;
+            padding: 16px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+    
+    <!-- Header -->
+    <header class="header-gradient text-white py-8 md:py-12">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="flex items-center gap-4 mb-2">
+                <a href="/student/dashboard" class="text-white/80 hover:text-white transition">
+                    <i class="fas fa-arrow-left text-xl"></i>
+                </a>
+                <h1 class="text-2xl md:text-3xl font-bold">Find Your Course Details</h1>
+            </div>
+            <p class="text-white/90 text-lg">Follow these quick steps to find your NPTEL course information.</p>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-6 py-8 md:py-12 space-y-6">
+        
+        <!-- Step 1 -->
+        <section class="card p-6 md:p-8">
+            <div class="flex items-start gap-4">
+                <div class="step-badge bg-emerald-500 text-white flex-shrink-0">
+                    1
+                </div>
+                <div class="flex-1">
+                    <h2 class="text-xl font-bold mb-2">Open Your Course Page</h2>
+                    <p class="text-slate-600">Log in to <strong>SWAYAM / NPTEL</strong> and open the course you have enrolled in.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 2 -->
+        <section class="card p-6 md:p-8">
+            <div class="flex items-start gap-4">
+                <div class="step-badge bg-emerald-500 text-white flex-shrink-0">
+                    2
+                </div>
+                <div class="flex-1">
+                    <h2 class="text-xl font-bold mb-2">Scroll to the <em>Summary</em> Section</h2>
+                    <p class="text-slate-600 mb-4">
+                        Here you can see <span class="highlight">Course Name</span>, 
+                        <span class="highlight">Start Date</span>, 
+                        <span class="highlight">End Date</span>, and 
+                        <span class="highlight">Duration</span>.
+                    </p>
+                    <img src="/images/img1.png" alt="Summary section showing course details" 
+                         class="rounded-xl shadow-lg w-full max-w-md border-4 border-white"
+                         loading="lazy" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 3 -->
+        <section class="card p-6 md:p-8">
+            <div class="flex items-start gap-4">
+                <div class="step-badge bg-emerald-500 text-white flex-shrink-0">
+                    3
+                </div>
+                <div class="flex-1">
+                    <h2 class="text-xl font-bold mb-4">Find the Course ID from the URL</h2>
+                    
+                    <ol class="list-decimal pl-5 space-y-4 text-slate-600">
+                        <li>
+                            <p class="mb-2">Tap the address bar of your browser on the course page.</p>
+                            <img src="/images/img2.png" alt="Browser address bar" 
+                                 class="rounded-xl shadow-lg w-full max-w-md border-4 border-white mb-4"
+                                 loading="lazy" />
+                        </li>
+                        <li>
+                            <p class="mb-2">The link will look something like:</p>
+                            <div class="code-block">
+                                https://onlinecourses.nptel.ac.in/noc25_cs159/preview
+                            </div>
+                        </li>
+                        <li>
+                            <p>The highlighted part in the URL (e.g., <span class="highlight">noc25_cs159</span>) is your 
+                            <strong>Course ID</strong> for that course.</p>
+                        </li>
+                    </ol>
+                    
+                    <img src="/images/img3.png" alt="Course ID highlighted" 
+                         class="mt-6 rounded-xl shadow-lg w-full max-w-md border-4 border-white"
+                         loading="lazy" />
+                </div>
+            </div>
+        </section>
+
+        <!-- Help Tip -->
+        <section class="tip">
+            <div class="flex items-start gap-3">
+                <div class="text-blue-500 text-xl mt-0.5">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-blue-800 mb-1">Need Help?</h4>
+                    <p class="text-blue-700 text-sm">If anything is unclear, kindly approach Dr. Santhosh Kumar - MCA Department</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-8 text-slate-400 text-sm">
+        <p>&copy; 2026 NPTEL Vault. Guide page for students.</p>
+    </footer>
+</body>
+</html>
+

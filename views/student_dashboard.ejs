@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - NPTEL Vault</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+            min-height: 100vh;
+        }
+
+        /* Header Styles */
+        .dashboard-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .dashboard-header h2 {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-profile {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .btn-profile:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-logout {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-logout:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+        }
+
+        /* Main Container */
+        .dashboard-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Profile Card */
+        .profile-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .profile-avatar i {
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        .profile-info h3 {
+            color: #1f2937;
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-info p {
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+
+        .profile-info .badge {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #4f46e5;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        /* Section Header */
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-header h3 {
+            color: #1f2937;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .help-link {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .help-link:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+
+        /* Certificate Card */
+        .cert-card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .cert-card.hidden {
+            display: none;
+        }
+
+        .cert-card h4 {
+            color: #667eea;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cert-card h4 i {
+            font-size: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            background: #f9fafb;
+        }
+
+        .form-group input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            outline: none;
+            background: white;
+        }
+
+        .form-group input::placeholder {
+            color: #9ca3af;
+        }
+
+        /* File Upload & Status */
+        .file-section {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .file-status {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            background: #d1fae5;
+            border-radius: 10px;
+            color: #065f46;
+            font-weight: 500;
+        }
+
+        .file-status i {
+            font-size: 1.1rem;
+        }
+
+        .icon-btn {
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            color: #6b7280;
+        }
+
+        .icon-btn:hover {
+            background: #f3f4f6;
+        }
+
+        .icon-btn.view-icon {
+            color: #0891b2;
+        }
+
+        .icon-btn.delete-icon {
+            color: #ef4444;
+        }
+
+        .icon-btn.delete-icon:hover {
+            background: #fee2e2;
+        }
+
+        input[type="file"] {
+            max-width: 300px;
+            cursor: pointer;
+        }
+
+        /* Buttons */
+        .btn-save {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-add {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 1rem;
+            background: #f3f4f6;
+            border: 2px dashed #d1d5db;
+            border-radius: 16px;
+            color: #6b7280;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-add:hover {
+            background: #e5e7eb;
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        /* Toast */
+        .toast-message {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .toast-message.error {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+
+        .toast-message.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .confirm-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 24, 39, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 1100;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.25s ease;
+        }
+
+        .confirm-modal.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .confirm-modal-content {
+            width: 100%;
+            max-width: 380px;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .confirm-modal-content h4 {
+            margin: 0 0 0.75rem;
+            color: #111827;
+            font-size: 1.2rem;
+        }
+
+        .confirm-modal-content p {
+            margin: 0 0 1.25rem;
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        .confirm-modal-actions {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+        }
+
+        .confirm-btn {
+            border: none;
+            border-radius: 12px;
+            padding: 0.8rem 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .confirm-btn.cancel {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .confirm-btn.cancel:hover {
+            background: #e5e7eb;
+        }
+
+        .confirm-btn.delete {
+            background: #dc2626;
+            color: white;
+        }
+
+        .confirm-btn.delete:hover {
+            background: #b91c1c;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard-header {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+
+            .profile-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-header">
+        <h2><i class="fas fa-graduation-cap"></i> Welcome, <%= student.name %></h2>
+        <div class="header-actions">
+            <a href="/student/profile" class="btn btn-profile">
+                <i class="fas fa-user-edit"></i> Edit Profile
+            </a>
+            <a href="/logout" class="btn btn-logout">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </div>
+    </div>
+
+    <div class="dashboard-container">
+        <!-- Success Message -->
+        <div class="success-message" style="display: none;">
+            <%= success %>
+        </div>
+        <div class="error-message" style="display: none;">
+            <%= error %>
+        </div>
+
+        <div id="toast-message" class="toast-message">
+            <i class="fas fa-check-circle"></i>
+            <span id="toast-text"></span>
+        </div>
+
+        <div id="delete-confirm-modal" class="confirm-modal">
+            <div class="confirm-modal-content">
+                <h4>Delete Certificate?</h4>
+                <p id="delete-confirm-text">Are you sure you want to delete this uploaded certificate?</p>
+                <div class="confirm-modal-actions">
+                    <button type="button" id="delete-confirm-cancel" class="confirm-btn cancel">Cancel</button>
+                    <button type="button" id="delete-confirm-ok" class="confirm-btn delete">Delete</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Card -->
+        <div class="profile-card">
+            <div class="profile-avatar">
+                <% if (student.photo) { %>
+                    <img src="<%= student.photo %>" alt="Profile Photo" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;">
+                <% } else { %>
+                    <i class="fas fa-user"></i>
+                <% } %>
+            </div>
+            <div class="profile-info">
+                <h3><%= student.name %></h3>
+                <p>Reg. No: <strong><%= student.reg_number %></strong></p>
+                <span class="badge"><%= student.class %></span>
+            </div>
+        </div>
+
+        <!-- Certificates Section -->
+        <div class="section-header">
+            <h3><i class="fas fa-certificate"></i> Your Certificates</h3>
+            <a href="/find-details" class="help-link">
+                <i class="fas fa-question-circle"></i> Need help finding details?
+            </a>
+        </div>
+
+        <% for (let i = 0; i < 2; i++) { %>
+            <%
+            const startDate = certificates[i].start_date;
+            const formattedStartDate = (startDate instanceof Date && !isNaN(startDate)) ? startDate.toISOString().substring(0, 10) : '';
+            const endDate = certificates[i].end_date;
+            const formattedEndDate = (endDate instanceof Date && !isNaN(endDate)) ? endDate.toISOString().substring(0, 10) : '';
+            %>
+
+            <div class="cert-card <%= i > 0 && !certificates[i].file_path ? 'hidden' : '' %>" id="form-card-<%= i %>">
+                <h4><i class="fas fa-book"></i> Course <%= i + 1 %></h4>
+                
+                <form id="cert-form-<%= i %>" action="/student/update-certificate" method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="course_number" value="<%= i + 1 %>">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="course_id_<%= i %>"><i class="fas fa-id-badge"></i> Course ID</label>
+                            <input type="text" id="course_id_<%= i %>" name="course_id" value="<%= certificates[i].course_id || '' %>" placeholder="e.g., noc25_ne20" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="course_name_<%= i %>"><i class="fas fa-bookmark"></i> Course Name</label>
+                            <input type="text" id="course_name_<%= i %>" name="course_name" value="<%= certificates[i].course_name || '' %>" placeholder="e.g., Data Science" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="duration_<%= i %>"><i class="fas fa-clock"></i> Duration</label>
+                            <input type="text" id="duration_<%= i %>" name="duration" value="<%= certificates[i].duration || '' %>" placeholder="e.g., 12 weeks" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="start_date_<%= i %>"><i class="fas fa-calendar-alt"></i> Start Date</label>
+                            <input type="date" id="start_date_<%= i %>" name="start_date" value="<%= formattedStartDate %>" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="end_date_<%= i %>"><i class="fas fa-calendar-alt"></i> End Date</label>
+                            <input type="date" id="end_date_<%= i %>" name="end_date" value="<%= formattedEndDate %>" required>
+                        </div>
+                    </div>
+                    
+                    <% if (certificates[i].file_path) { %>
+                        <div class="file-section">
+                            <div class="file-status">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Certificate Uploaded</span>
+                            </div>
+                            <a href="<%= certificates[i].file_path %>" target="_blank" class="icon-btn view-icon">
+                                <i class="fas fa-eye"></i> View
+                            </a>
+                            <button type="button" class="icon-btn delete-icon delete-btn" data-course-id="<%= certificates[i].course_id %>">
+                                <i class="fas fa-trash-alt"></i> Delete
+                            </button>
+                        </div>
+                    <% } else { %>
+                        <div class="form-group" style="margin-top: 1rem;">
+                            <label for="certificateFile_<%= i %>"><i class="fas fa-upload"></i> Upload Certificate (PDF/JPG/PNG)</label>
+                            <input type="file" id="certificateFile_<%= i %>" name="certificateFile" accept=".pdf,.jpg,.jpeg,.png">
+                            <small style="display: block; margin-top: 0.4rem; color: #6b7280;">Maximum file size: 2 MB</small>
+                        </div>
+                    <% } %>
+                    
+                    <button type="submit" class="btn-save">
+                        <i class="fas fa-save"></i> SAVE
+                    </button>
+                </form>
+            </div>
+        <% } %>
+        
+        <% if (!certificates[1].file_path) { %>
+            <button id="add-course-btn" class="btn-add">
+                <i class="fas fa-plus-circle"></i> Add Second Course
+            </button>
+        <% } %>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Toast notification
+            const successMessage = document.querySelector('.success-message');
+            const errorMessage = document.querySelector('.error-message');
+            const toastMessage = document.getElementById('toast-message');
+            const toastText = document.getElementById('toast-text');
+            const toastIcon = toastMessage.querySelector('i');
+            const deleteConfirmModal = document.getElementById('delete-confirm-modal');
+            const deleteConfirmText = document.getElementById('delete-confirm-text');
+            const deleteConfirmCancel = document.getElementById('delete-confirm-cancel');
+            const deleteConfirmOk = document.getElementById('delete-confirm-ok');
+            let pendingDeleteCourseId = null;
+
+            const showToast = (message, type = 'success') => {
+                toastText.textContent = message;
+                toastMessage.classList.toggle('error', type === 'error');
+                toastIcon.className = type === 'error' ? 'fas fa-exclamation-circle' : 'fas fa-check-circle';
+                toastMessage.classList.add('show');
+                setTimeout(() => {
+                    toastMessage.classList.remove('show');
+                }, 4000);
+            };
+
+            if (successMessage && toastMessage) {
+                const messageText = successMessage.innerText.trim();
+                if (messageText) {
+                    showToast(messageText);
+                }
+            }
+
+            if (errorMessage) {
+                const errorText = errorMessage.innerText.trim();
+                if (errorText) {
+                    showToast(errorText, 'error');
+                }
+            }
+
+            document.querySelectorAll('form[id^="cert-form-"]').forEach(form => {
+                const startDateInput = form.querySelector('input[name="start_date"]');
+                const endDateInput = form.querySelector('input[name="end_date"]');
+                const certificateFileInput = form.querySelector('input[name="certificateFile"]');
+
+                if (!startDateInput || !endDateInput) {
+                    return;
+                }
+
+                const validateDates = () => {
+                    if (startDateInput.value && endDateInput.value && endDateInput.value < startDateInput.value) {
+                        endDateInput.setCustomValidity('End date cannot be earlier than start date.');
+                    } else {
+                        endDateInput.setCustomValidity('');
+                    }
+                };
+
+                startDateInput.addEventListener('change', validateDates);
+                endDateInput.addEventListener('change', validateDates);
+
+                form.addEventListener('submit', (event) => {
+                    validateDates();
+                    if (certificateFileInput && certificateFileInput.files.length > 0) {
+                        const maxFileSize = 2 * 1024 * 1024;
+                        if (certificateFileInput.files[0].size > maxFileSize) {
+                            event.preventDefault();
+                            showToast('Certificate file size must be 2 MB or less.', 'error');
+                            return;
+                        }
+                    }
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        form.reportValidity();
+                    }
+                });
+            });
+
+            // Delete button
+            document.querySelectorAll('.delete-btn').forEach(button => {
+                button.addEventListener('click', async (event) => {
+                    pendingDeleteCourseId = event.currentTarget.dataset.courseId;
+                    deleteConfirmText.textContent = `Are you sure you want to delete the uploaded certificate for Course ID: ${pendingDeleteCourseId}?`;
+                    deleteConfirmModal.classList.add('show');
+                });
+            });
+
+            deleteConfirmCancel?.addEventListener('click', () => {
+                pendingDeleteCourseId = null;
+                deleteConfirmModal.classList.remove('show');
+            });
+
+            deleteConfirmModal?.addEventListener('click', (event) => {
+                if (event.target === deleteConfirmModal) {
+                    pendingDeleteCourseId = null;
+                    deleteConfirmModal.classList.remove('show');
+                }
+            });
+
+            deleteConfirmOk?.addEventListener('click', async () => {
+                if (!pendingDeleteCourseId) {
+                    return;
+                }
+
+                const courseId = pendingDeleteCourseId;
+                pendingDeleteCourseId = null;
+                deleteConfirmModal.classList.remove('show');
+
+                try {
+                    const response = await fetch(`/student/delete-certificate/${courseId}`, {
+                        method: 'POST',
+                    });
+                    const data = await response.json();
+                    if (data.success) {
+                        window.location.reload();
+                    } else {
+                        showToast(data.message, 'error');
+                    }
+                } catch (error) {
+                    console.error('Error deleting certificate:', error);
+                    showToast('An error occurred while deleting the certificate.', 'error');
+                }
+            });
+
+            // Add course button
+            const addCourseBtn = document.getElementById('add-course-btn');
+            const secondCourseCard = document.getElementById('form-card-1');
+
+            if (addCourseBtn && secondCourseCard) {
+                addCourseBtn.addEventListener('click', () => {
+                    secondCourseCard.classList.remove('hidden');
+                    addCourseBtn.style.display = 'none';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,400 @@
+/* Import font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+/* --- Root Variables --- */
+:root {
+    --primary-color: #2575fc;
+    --secondary-color: #6c757d;
+    --danger-color: #f44336;
+    --info-color: #6a11cb;
+    --text-color: #111827;
+    --light-text-color: #6b7280;
+    --border-color: #d1d5db;
+    --bg-color-main: #f9fafb;
+    --bg-color-login: linear-gradient(135deg, #c892eb, #73b9f2);
+    --white-color: #fff;
+    --card-bg: #fff;
+}
+
+/* --- General Body Styles --- */
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+/* --- Page-specific Background & Layout --- */
+body.login-page,
+body.register-page,
+body.centered-page { /* New class for centered dashboard pages like 'edit profile' */
+    background: var(--bg-color-login);
+    display: flex;
+    justify-content: center; /* Centers horizontally */
+    align-items: center;    /* Centers vertically */
+    height: 100vh;
+    width: 100vw;
+    margin: 0;
+    position: relative;
+}
+
+body.login-page::before,
+body.register-page::before,
+body.centered-page::before {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    top: -100px;
+    right: -100px;
+    z-index: 0;
+}
+
+body.login-page::after,
+body.register-page::after,
+body.centered-page::after {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background:  rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    bottom: -50px;
+    left: -100px;
+    z-index: 0;
+}
+body.admin-dashboard-page { /* Class for the full-width admin dashboard */
+    background: var(--bg-color-main);
+    display: block;
+    min-height: 100vh;
+}
+
+/* --- Container Styles --- */
+.container { /* This targets the container for login/register/edit profile */
+    background: var(--white-color);
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    position: relative;
+    transform: none;
+    top: auto;
+    left: auto;
+}
+
+/* --- Dashboard Container for full-width pages --- */
+.dashboard-container {
+    width: 100%;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: auto; /* Centers the full-width dashboard container */
+}
+
+
+/* --- Headings --- */
+h2 {
+    margin-bottom: 1.5rem;
+    color: var(--text-color);
+    font-weight: 600;
+}
+/* Specific style for admin dashboard h2 */
+.admin-dashboard-page .header h2 {
+    color: var(--primary-color);
+}
+h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+/* --- Form Elements --- */
+.form-group {
+    margin-bottom: 1.2rem;
+    text-align: left;
+}
+label {
+    display: block;
+    font-size: 0.9rem;
+    margin-bottom: 0.4rem;
+    color: #374151;
+}
+input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #4b5563;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.3s;
+}
+input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.2);
+    outline: none;
+}
+input[type="file"] {
+    max-width: 400px;
+    background: var(--white-color);
+    cursor: pointer;
+}
+
+/* --- Password Toggle --- */
+.password-container {
+    position: relative;
+}
+.toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    cursor: pointer;
+}
+.toggle-password:hover {
+    color: #2563eb;
+}
+
+/* --- Button Base Styles --- */
+.btn {
+    display: inline-block;
+    padding: 0.8rem;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+/* --- Specific Button Styles --- */
+button.btn { /* This specifically targets the main form buttons like "Login" and "Register" */
+    width: 100%;
+    background: linear-gradient(90deg, #2575fc, #6a11cb);
+    color: var(--white-color);
+}
+button.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white-color);
+}
+.btn-primary:hover {
+    background-color: #2061d4;
+    transform: translateY(-2px);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.btn-secondary {
+    background-color: var(--secondary-color);
+    color: var(--white-color);
+}
+.btn-secondary:hover {
+    background-color: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.btn-info {
+    background-color: var(--info-color);
+    color: var(--white-color);
+}
+.btn-info:hover {
+    background-color: #580fae;
+    transform: translateY(-2px);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.logout-btn {
+    background-color: var(--danger-color);
+    color: var(--white-color);
+}
+.logout-btn:hover {
+    background-color: #c0392b;
+    transform: translateY(-2px);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.delete-btn {
+    background-color: #dc3545;
+    color: white;
+}
+.delete-btn:hover {
+    background-color: #c82333;
+}
+
+
+/* --- Error & Message Styles --- */
+.error {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    padding: 0.7rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* --- Register Links --- */
+.register-links {
+    margin-top: 1.2rem;
+    font-size: 0.9rem;
+    color: var(--light-text-color);
+}
+.register-links a {
+    color: #2563eb;
+    font-weight: 500;
+    text-decoration: none;
+}
+.register-links a:hover {
+    text-decoration: underline;
+}
+
+/* --- Dashboard Specific Styles --- */
+.centered-page .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+.class-checkboxes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.class-checkboxes label {
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+.class-checkboxes input[type="checkbox"] {
+    transform: scale(1.2);
+    margin-right: 10px;
+}
+.controls-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background-color: var(--white-color);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+.filter-section {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.filter-section label {
+    font-weight: 500;
+    color: var(--light-text-color);
+}
+.filter-section select {
+    padding: 0.5rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+.button-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* --- Table Styles --- */
+.table-responsive {
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--white-color);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+table thead {
+    background-color: #5f9cf7;
+    color: var(--white-color);
+}
+table th,
+table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+table th:first-child,
+table td:first-child {
+    padding-left: 2rem;
+}
+table th:last-child,
+table td:last-child {
+    padding-right: 2rem;
+}
+table td.align-middle {
+    vertical-align: middle;
+}
+table tbody tr:hover {
+    background-color: #f0f4f7;
+}
+
+/* --- Icons --- */
+.certificate-icons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.icon-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 5px;
+    transition: background-color 0.2s ease;
+    color: var(--light-text-color);
+    text-decoration: none;
+}
+.icon-btn:hover {
+    background-color: #f0f0f0;
+}
+.icon-btn.view-icon {
+    color: #17a2b8;
+}
+.icon-btn.download-icon {
+    color: #28a745;
+}
+.icon-btn i {
+    font-size: 1.2em;
+}
+.dashboard-card {
+    background-color: #fff;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* --- Summary Box --- */
+.summary-box {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: 2rem;
+    background-color: var(--white-color);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    z-index: 1000;
+    white-space: nowrap;
+}

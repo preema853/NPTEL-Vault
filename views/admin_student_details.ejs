@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Details - NPTEL Vault</title>
+    <link rel="stylesheet" href="/css/admin_dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Page-specific styles */
+        body.admin-details-page {
+            background:
+                radial-gradient(circle at top right, rgba(102, 126, 234, 0.12), transparent 28%),
+                radial-gradient(circle at bottom left, rgba(118, 75, 162, 0.1), transparent 24%),
+                #f9fafb;
+            min-height: 100vh;
+        }
+
+        .details-header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid #e5e7eb;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .details-header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .details-header-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .details-header-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 12px 24px rgba(102, 126, 234, 0.25);
+            font-size: 1.35rem;
+        }
+
+        .details-header h2 {
+            color: #2575fc;
+            font-size: 1.7rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .details-header p {
+            margin: 0.25rem 0 0;
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+
+        .details-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .details-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .details-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 18px;
+            padding: 2rem 2.25rem;
+            margin-bottom: 1.75rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 18px 40px rgba(102, 126, 234, 0.24);
+        }
+
+        .details-hero::before,
+        .details-hero::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .details-hero::before {
+            width: 220px;
+            height: 220px;
+            top: -80px;
+            right: -50px;
+        }
+
+        .details-hero::after {
+            width: 140px;
+            height: 140px;
+            bottom: -45px;
+            right: 22%;
+        }
+
+        .details-hero-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .details-hero h3 {
+            margin: 0 0 0.5rem;
+            color: white;
+            font-size: 1.9rem;
+            font-weight: 700;
+        }
+
+        .details-hero p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 640px;
+        }
+
+        .selected-class-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            justify-content: flex-end;
+        }
+
+        .selected-class-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.65rem 1rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.18);
+            color: white;
+            font-weight: 600;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.65rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            padding: 0.75rem 1rem;
+            border-radius: 999px;
+            background: white;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.04);
+        }
+
+        .breadcrumb a {
+            color: #2575fc;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .breadcrumb a:hover {
+            color: #6a11cb;
+        }
+
+        .breadcrumb span,
+        .breadcrumb i {
+            color: #6b7280;
+        }
+
+        /* Summary Stats */
+        .summary-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-box {
+            background: white;
+            border-radius: 18px;
+            padding: 1.35rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 1px solid #eef2ff;
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .stat-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 34px rgba(102, 126, 234, 0.12);
+        }
+
+        .stat-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.18);
+        }
+
+        .stat-icon i {
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .stat-icon.green { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+        .stat-icon.blue { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); }
+        .stat-icon.orange { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+        .stat-icon.purple { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); }
+
+        .stat-info h4 {
+            margin: 0;
+            color: #6b7280;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-info p {
+            margin: 0;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        /* Controls */
+        .controls-card {
+            background: white;
+            border-radius: 18px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 14px 30px rgba(15, 23, 42, 0.06);
+        }
+
+        .controls-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            color: #4b5563;
+        }
+
+        .filter-group select {
+            padding: 0.8rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 220px;
+            background: #f9fafb;
+        }
+
+        .filter-group select:focus {
+            border-color: #2575fc;
+            outline: none;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(37, 117, 252, 0.12);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            justify-content: center;
+            padding: 0.85rem 1.35rem;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid #e5e7eb;
+            cursor: pointer;
+            font-size: 0.95rem;
+            background: #f3f4f6;
+            color: #374151;
+            box-shadow: none;
+        }
+
+        .btn:hover {
+            background: #eff6ff;
+            border-color: #2575fc;
+            color: #2575fc;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(37, 117, 252, 0.12);
+        }
+
+        .btn-back {
+            min-width: 44px;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            border-radius: 12px;
+        }
+
+        .btn-logout {
+            background: #fee2e2;
+            color: #b91c1c;
+            border-color: #fecaca;
+        }
+
+        .btn-logout:hover {
+            background: #fef2f2;
+            color: #991b1b;
+            border-color: #fca5a5;
+        }
+
+        /* Table */
+        .table-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        table th:first-child {
+            padding-left: 1.5rem;
+        }
+
+        table th:last-child {
+            padding-right: 1.5rem;
+            text-align: center;
+        }
+
+        table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 0.95rem;
+        }
+
+        table td:first-child {
+            padding-left: 1.5rem;
+        }
+
+        table td:last-child {
+            padding-right: 1.5rem;
+            text-align: center;
+        }
+
+        table tbody tr {
+            transition: background 0.2s;
+        }
+
+        table tbody tr:hover {
+            background: #f9fafb;
+        }
+
+        /* Student Row */
+        .student-row {
+            background: #f0f9ff;
+        }
+
+        .student-row td {
+            font-weight: 600;
+            color: #1e40af;
+        }
+
+        /* Status Badge */
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .status-uploaded {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-none {
+            background: #f3f4f6;
+            color: #6b7280;
+        }
+
+        /* Action Buttons */
+        .action-btns {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border: none;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .icon-btn.view {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .icon-btn.view:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        .icon-btn.download {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .icon-btn.download:hover {
+            background: #059669;
+            color: white;
+        }
+
+        /* Summary Modal */
+        .summary-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .summary-modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-content h3 {
+            color: #1f2937;
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .modal-stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 0.75rem;
+        }
+
+        .modal-stat.completed-2 { background: #d1fae5; }
+        .modal-stat.completed-1 { background: #dbeafe; }
+        .modal-stat.pending { background: #fef3c7; }
+
+        .modal-stat span:first-child {
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .modal-stat span:last-child {
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+
+        .modal-close {
+            display: block;
+            width: 100%;
+            padding: 0.875rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: background 0.3s;
+        }
+
+        .modal-close:hover {
+            background: #764ba2;
+        }
+
+        /* Student Photo Styles */
+        .student-photo {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #667eea;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .student-photo-placeholder {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #d1d5db;
+        }
+
+        .student-photo-placeholder i {
+            color: #9ca3af;
+            font-size: 1.2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .details-header-inner {
+                flex-direction: column;
+                align-items: stretch;
+                padding: 1rem 1.25rem;
+            }
+
+            .controls-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .details-header-title {
+                align-items: flex-start;
+            }
+
+            .details-header-actions {
+                justify-content: space-between;
+            }
+
+            .details-container {
+                padding: 1.25rem;
+            }
+
+            .details-hero {
+                padding: 1.5rem;
+            }
+
+            .filter-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group select {
+                width: 100%;
+            }
+
+            .btn-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                justify-content: center;
+            }
+
+            .btn-group .btn,
+            .btn-group form,
+            .btn-group form .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="admin-details-page">
+    <div class="details-header">
+        <div class="details-header-inner">
+            <div class="details-header-title">
+                <div class="details-header-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div>
+                    <h2>Student Details</h2>
+                    <p>Review certificates and progress for the selected classes.</p>
+                </div>
+            </div>
+            <div class="details-header-actions">
+                <a href="/admin/dashboard" class="btn btn-back" aria-label="Back to dashboard" title="Back to dashboard">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <a href="/logout" class="btn btn-logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="details-container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="/admin/dashboard"><i class="fas fa-home"></i> Dashboard</a>
+            <i class="fas fa-chevron-right"></i>
+            <span>Student Details</span>
+        </div>
+
+        <div class="details-hero">
+            <div class="details-hero-content">
+                <div>
+                    <h3>Selected Class Overview</h3>
+                    <p>Use the controls below to filter courses, view the summary, and generate reports in the same dashboard style.</p>
+                </div>
+                <div class="selected-class-tags">
+                    <% selectedClasses.forEach(className => { %>
+                        <span class="selected-class-tag">
+                            <i class="fas fa-layer-group"></i>
+                            <%= className %>
+                        </span>
+                    <% }); %>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Stats -->
+        <div class="summary-stats">
+            <div class="stat-box">
+                <div class="stat-icon green">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="stat-info">
+                    <h4>Completed 2</h4>
+                    <p id="stat-completed-2">0</p>
+                </div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-icon blue">
+                    <i class="fas fa-check"></i>
+                </div>
+                <div class="stat-info">
+                    <h4>Completed 1</h4>
+                    <p id="stat-completed-1">0</p>
+                </div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-icon orange">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-info">
+                    <h4>Pending</h4>
+                    <p id="stat-pending">0</p>
+                </div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-icon purple">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="stat-info">
+                    <h4>Total</h4>
+                    <p id="stat-total"><%= Object.keys(certificatesByStudent).length %></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-card">
+            <div class="controls-row">
+                <div class="filter-group">
+                    <label for="course-filter"><i class="fas fa-filter"></i> Filter by Course:</label>
+                    <select id="course-filter">
+                        <option value="all">All Courses</option>
+                        <% courseDetails.forEach(course => { %>
+                            <option value="<%= course.course_id %>"><%= course.course_name %></option>
+                        <% }); %>
+                    </select>
+                </div>
+                <div class="btn-group">
+                    <button onclick="showSummary()" class="btn">
+                        <i class="fas fa-chart-bar"></i> Show Summary
+                    </button>
+                    <form action="/admin/report" method="POST">
+                        <input type="hidden" name="classes" value="<%= JSON.stringify(selectedClasses) %>">
+                        <button type="submit" class="btn">
+                            <i class="fas fa-file-pdf"></i> Generate PDF
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Table -->
+        <div class="table-card">
+            <div class="table-responsive">
+                <table id="students-table">
+                    <thead>
+                        <tr>
+                            <th>Photo</th>
+                            <th>Reg. No.</th>
+                            <th>Student Name</th>
+                            <th>Course ID</th>
+                            <th>Course Name</th>
+                            <th>Duration</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% students.forEach(student => { %>
+                            <% const studentCerts = certificatesByStudent[student.reg_number] || []; %>
+                            <% if (studentCerts.length === 0) { %>
+                                <tr class="student-row" data-reg-number="<%= student.reg_number %>" data-course-id="none" data-file-path="none">
+                                    <td>
+                                        <% if (student.photo) { %>
+                                            <img src="<%= student.photo %>" alt="Photo" class="student-photo">
+                                        <% } else { %>
+                                            <div class="student-photo-placeholder"><i class="fas fa-user"></i></div>
+                                        <% } %>
+                                    </td>
+                                    <td><%= student.reg_number %></td>
+                                    <td><%= student.name %></td>
+                                    <td colspan="5" style="text-align: center; color: #9ca3af;">No certificates submitted</td>
+                                    <td>
+                                        <span class="status-badge status-none">
+                                            <i class="fas fa-times-circle"></i> None
+                                        </span>
+                                    </td>
+                                    <td>-</td>
+                                </tr>
+                            <% } else { %>
+                                <% studentCerts.forEach((cert, index) => { %>
+                                    <tr 
+                                        data-reg-number="<%= student.reg_number %>" 
+                                        data-course-id="<%= cert.course_id %>" 
+                                        data-file-path="<%= cert.file_path ? 'uploaded' : 'pending' %>"
+                                        class="<%= index === 0 ? 'student-row' : '' %>"
+                                    >
+                                        <% if (index === 0) { %>
+                                            <td rowspan="<%= studentCerts.length %>">
+                                                <% if (student.photo) { %>
+                                                    <img src="<%= student.photo %>" alt="Photo" class="student-photo">
+                                                <% } else { %>
+                                                    <div class="student-photo-placeholder"><i class="fas fa-user"></i></div>
+                                                <% } %>
+                                            </td>
+                                            <td rowspan="<%= studentCerts.length %>"><%= student.reg_number %></td>
+                                            <td rowspan="<%= studentCerts.length %>"><%= student.name %></td>
+                                        <% } %>
+                                        <td><%= cert.course_id %></td>
+                                        <td><%= cert.course_name %></td>
+                                        <td><%= cert.duration %></td>
+                                        <td><%= cert.start_date ? new Date(cert.start_date).toLocaleDateString() : 'N/A' %></td>
+                                        <td><%= cert.end_date ? new Date(cert.end_date).toLocaleDateString() : 'N/A' %></td>
+                                        <td>
+                                            <% if (cert.file_path) { %>
+                                                <span class="status-badge status-uploaded">
+                                                    <i class="fas fa-check-circle"></i> Uploaded
+                                                </span>
+                                            <% } else { %>
+                                                <span class="status-badge status-pending">
+                                                    <i class="fas fa-clock"></i> Pending
+                                                </span>
+                                            <% } %>
+                                        </td>
+                                        <td>
+                                            <div class="action-btns">
+                                                <% if (cert.file_path) { %>
+                                                    <a href="<%= cert.file_path %>" target="_blank" class="icon-btn view" title="View">
+                                                        <i class="fas fa-eye"></i>
+                                                    </a>
+                                                    <a href="<%= cert.file_path %>" download class="icon-btn download" title="Download">
+                                                        <i class="fas fa-download"></i>
+                                                    </a>
+                                                <% } else { %>
+                                                    -
+                                                <% } %>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                <% }); %>
+                            <% } %>
+                        <% }); %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Summary Modal -->
+    <div id="summary-modal" class="summary-modal">
+        <div class="modal-content">
+            <h3><i class="fas fa-chart-pie"></i> Certificate Summary</h3>
+            <div class="modal-stat completed-2">
+                <span>Completed 2 courses:</span>
+                <span id="modal-completed-2">0</span>
+            </div>
+            <div class="modal-stat completed-1">
+                <span>Completed 1 course:</span>
+                <span id="modal-completed-1">0</span>
+            </div>
+            <div class="modal-stat pending">
+                <span>Both Pending:</span>
+                <span id="modal-pending">0</span>
+            </div>
+            <button onclick="closeSummary()" class="modal-close">Close</button>
+        </div>
+    </div>
+
+    <script>
+        let selectedClasses = [];
+        <% if (locals.selectedClasses) { %>
+            selectedClasses = JSON.parse('<%- JSON.stringify(locals.selectedClasses) %>');
+        <% } %>
+
+        // Calculate summary on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            calculateSummary();
+            
+            // Filter functionality
+            const courseFilter = document.getElementById('course-filter');
+            courseFilter.addEventListener('change', (e) => {
+                const selectedCourseId = e.target.value;
+                const allRows = document.querySelectorAll('#students-table tbody tr');
+                
+                allRows.forEach(row => {
+                    const courseIdInRow = row.dataset.courseId;
+                    if (selectedCourseId === 'all' || courseIdInRow === selectedCourseId || courseIdInRow === 'none') {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+                
+                calculateSummary();
+            });
+        });
+
+        function calculateSummary() {
+            const allRows = document.querySelectorAll('#students-table tbody tr[data-course-id]');
+            const studentSummary = {};
+            
+            allRows.forEach(row => {
+                if (row.style.display !== 'none') {
+                    const regNumber = row.dataset.regNumber;
+                    const filePathStatus = row.dataset.filePath;
+                    
+                    if (!studentSummary[regNumber]) {
+                        studentSummary[regNumber] = { uploaded: 0 };
+                    }
+                    if (filePathStatus === 'uploaded') {
+                        studentSummary[regNumber].uploaded++;
+                    }
+                }
+            });
+
+            let completedTwo = 0;
+            let completedOne = 0;
+            let pending = 0;
+
+            for (const regNumber in studentSummary) {
+                if (studentSummary[regNumber].uploaded === 2) {
+                    completedTwo++;
+                } else if (studentSummary[regNumber].uploaded === 1) {
+                    completedOne++;
+                } else {
+                    pending++;
+                }
+            }
+
+            // Update stats boxes
+            document.getElementById('stat-completed-2').textContent = completedTwo;
+            document.getElementById('stat-completed-1').textContent = completedOne;
+            document.getElementById('stat-pending').textContent = pending;
+
+            // Update modal
+            document.getElementById('modal-completed-2').textContent = completedTwo;
+            document.getElementById('modal-completed-1').textContent = completedOne;
+            document.getElementById('modal-pending').textContent = pending;
+        }
+
+        function showSummary() {
+            document.getElementById('summary-modal').classList.add('show');
+        }
+
+        function closeSummary() {
+            document.getElementById('summary-modal').classList.remove('show');
+        }
+
+        // Close modal on outside click
+        document.getElementById('summary-modal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('summary-modal')) {
+                closeSummary();
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="/css/admin_dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body class="admin-dashboard-page">
+    <div class="dashboard-container">
+        <% if (selectedClasses.length === 0) { %>
+            <div class="admin-header">
+                <h2><i class="fas fa-shield-alt"></i> Admin Dashboard</h2>
+                <div class="header-links">
+                    <div class="settings-dropdown">
+                        <button class="settings-btn" id="settings-btn">
+                            <i class="fas fa-cog settings-icon"></i>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-content" id="dropdown-content">
+                            <div class="dropdown-header">
+                                <i class="fas fa-user-circle"></i>
+                                <span>Admin Menu</span>
+                            </div>
+                            <a href="/admin/dashboard" class="dropdown-item">
+                                <i class="fas fa-home"></i>
+                                <span>Dashboard</span>
+                            </a>
+                            <a href="#" id="grant-access-btn" class="dropdown-item">
+                                <i class="fas fa-user-plus"></i>
+                                <span>Grant Admin Access</span>
+                            </a>
+                            <a href="/admin/reset-password" class="dropdown-item">
+                                <i class="fas fa-key"></i>
+                                <span>Reset Password</span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#" id="delete-account-btn" class="dropdown-item danger">
+                                <i class="fas fa-trash-alt"></i>
+                                <span>Delete Account</span>
+                            </a>
+                            <a href="/logout" class="dropdown-item danger">
+                                <i class="fas fa-sign-out-alt"></i>
+                                <span>Logout</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <% } %>
+        
+        <% if (locals.message) { %>
+            <div class="toast-message show">
+                <%= message %>
+            </div>
+        <% } %>
+        <% if (locals.error) { %>
+            <div class="toast-message error show">
+                <%= error %>
+            </div>
+        <% } %>
+
+        <% if (selectedClasses.length === 0) { %>
+            <!-- Welcome Banner Section -->
+            <div class="welcome-banner">
+                <div class="welcome-content">
+                    <div class="welcome-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="welcome-text">
+                        <h2>Welcome, Admin!</h2>
+                        <p>Manage the NPTEL certificates efficiently</p>
+                    </div>
+                </div>
+                <div class="welcome-decoration">
+                    <div class="decoration-circle circle-1"></div>
+                    <div class="decoration-circle circle-2"></div>
+                    <div class="decoration-circle circle-3"></div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4>Total Students</h4>
+                        <p class="stat-number"><%= (students && students.length) ? students.length : 0 %></p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4>Total Classes</h4>
+                        <p class="stat-number">4</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4>Certificates</h4>
+                        <p class="stat-number"><%= (courseDetails && courseDetails.length) ? courseDetails.length : 0 %></p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h4>Active Courses</h4>
+                        <p class="stat-number"><%= (courseDetails && courseDetails.length) ? courseDetails.length : 0 %></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Class Selection Card -->
+            <div class="dashboard-card class-selection-card">
+                <div class="card-header">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>Select Class to View Details</h3>
+                </div>
+                <p class="card-description">Choose one or more classes to view student details and certificates</p>
+                
+                <form action="/admin/dashboard" method="GET" id="class-selection-form">
+                    <div class="class-grid">
+                        <label class="class-box">
+                            <input type="checkbox" name="selectedClasses" value="I MCA A">
+                            <div class="class-box-content">
+                                <i class="fas fa-door-open"></i>
+                                <span class="class-name">I MCA A</span>
+                                <span class="class-year">1st Year</span>
+                            </div>
+                        </label>
+
+                        <label class="class-box">
+                            <input type="checkbox" name="selectedClasses" value="I MCA B">
+                            <div class="class-box-content">
+                                <i class="fas fa-door-open"></i>
+                                <span class="class-name">I MCA B</span>
+                                <span class="class-year">1st Year</span>
+                            </div>
+                        </label>
+
+                        <label class="class-box">
+                            <input type="checkbox" name="selectedClasses" value="II MCA A">
+                            <div class="class-box-content">
+                                <i class="fas fa-door-open"></i>
+                                <span class="class-name">II MCA A</span>
+                                <span class="class-year">2nd Year</span>
+                            </div>
+                        </label>
+
+                        <label class="class-box">
+                            <input type="checkbox" name="selectedClasses" value="II MCA B">
+                            <div class="class-box-content">
+                                <i class="fas fa-door-open"></i>
+                                <span class="class-name">II MCA B</span>
+                                <span class="class-year">2nd Year</span>
+                            </div>
+                        </label>
+
+                        <label class="class-box all-classes">
+                            <input type="checkbox" name="selectedClasses" value="ALL" id="all-classes">
+                            <div class="class-box-content">
+                                <i class="fas fa-globe"></i>
+                                <span class="class-name">ALL Classes</span>
+                                <span class="class-year">View All</span>
+                            </div>
+                        </label>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary next-btn">
+                            <i class="fas fa-arrow-right"></i> Proceed to Details
+                        </button>
+                        <div
+                            id="class-selection-error"
+                            class="toast-message error"
+                            style="display: none; margin-top: 1rem;"
+                        >
+                            Choose class to proceed
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h4><i class="fas fa-bolt"></i> Quick Actions</h4>
+                <div class="action-buttons">
+                    <a href="/admin/dashboard?selectedClasses=ALL" class="action-btn">
+                        <i class="fas fa-users"></i>
+                        <span>View All Students</span>
+                    </a>
+                    <form action="/admin/report" method="POST" style="display:inline;">
+                        <input type="hidden" name="classes" value='["I MCA A", "I MCA B", "II MCA A", "II MCA B"]'>
+                        <button type="submit" class="action-btn">
+                            <i class="fas fa-file-pdf"></i>
+                            <span>Full Report</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        <% } else { %>
+            <div class="details-breadcrumb">
+                <a href="/admin/dashboard"><i class="fas fa-home"></i> Dashboard</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Student Details</span>
+            </div>
+
+            <div class="selected-class-banner">
+                <div class="selected-class-banner-content">
+                    <div class="selected-class-banner-text">
+                        <h3>Selected Class Overview</h3>
+                        <p>Use the controls below to filter courses, view the summary, and generate reports in the same dashboard style.</p>
+                    </div>
+                </div>
+                <div class="selected-class-banner-decoration">
+                    <div class="decoration-circle circle-1"></div>
+                    <div class="decoration-circle circle-2"></div>
+                    <div class="decoration-circle circle-3"></div>
+                </div>
+            </div>
+
+            <div class="controls-container">
+                <div class="filter-section">
+                    <label for="course-filter">Filter by Course:</label>
+                    <select id="course-filter">
+                        <option value="all">All Courses</option>
+                        <% courseDetails.forEach(course => { %>
+                            <option value="<%= course.course_id %>"><%= course.course_name %></option>
+                        <% }); %>
+                    </select>
+                    <input
+                        type="search"
+                        id="student-search"
+                        class="student-search-input"
+                        placeholder="Search by name or reg no"
+                        aria-label="Search students by name or registration number"
+                    >
+                </div>
+
+                <div class="button-group">
+                    <button onclick="showSummary()" class="btn btn-info show-summary-btn" id="show-summary-btn">Show Summary</button>
+                    <form action="/admin/report" method="POST">
+                        <input type="hidden" name="classes" value="<%= JSON.stringify(selectedClasses) %>">
+                        <button type="submit" class="btn btn-primary generate-pdf-btn">Generate PDF Report</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="table-responsive">
+                <table id="students-table">
+                    <thead>
+                        <tr>
+                            
+                            <th>Reg. No.</th>
+                            <th>Student Name</th>
+                            <th>Course ID</th>
+                            <th>Course Name</th>
+                            <th>Duration</th>
+                            <th>Start Date</th>
+                            <th>End Date</th>
+                            <th>View/Download</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+<% students.forEach(student => { %>
+    <% const studentCerts = certificatesByStudent[student.reg_number] || []; %>
+
+    <!-- STUDENT HEADER ROW -->
+    <tr class="student-header" data-reg-number="<%= student.reg_number %>" data-student-name="<%= student.name %>">
+
+        <td colspan="9">
+            <% if (student.photo) { %>
+                <img src="<%= student.photo %>" alt="Photo" style="width: 35px; height: 35px; border-radius: 50%; object-fit: cover; margin-right: 10px; vertical-align: middle; border: 2px solid #667eea;">
+            <% } else { %>
+                <i class="fas fa-user" style="width: 35px; height: 35px; line-height: 35px; text-align: center; background: #e5e7eb; border-radius: 50%; margin-right: 10px; color: #9ca3af;"></i>
+            <% } %>
+             <%= student.reg_number %> &nbsp;&nbsp;
+            <%= student.name %>
+        </td>
+    </tr>
+
+    <% studentCerts.forEach(cert => { %>
+        <!-- COURSE ROW -->
+        <tr 
+            data-reg-number="<%= student.reg_number %>" 
+            data-student-name="<%= student.name %>"
+            data-course-id="<%= cert.course_id %>" 
+            data-file-path="<%= cert.file_path ? 'uploaded' : 'pending' %>"
+            class="course-row"
+        >
+            <td></td>
+            <td></td>
+            <td><%= cert.course_id %></td>
+            <td><%= cert.course_name %></td>
+            <td><%= cert.duration %></td>
+            <td><%= cert.start_date ? new Date(cert.start_date).toLocaleDateString() : 'N/A' %></td>
+            <td><%= cert.end_date ? new Date(cert.end_date).toLocaleDateString() : 'N/A' %></td>
+            <td>
+                <% if (cert.file_path) { %>
+                    <a href="<%= cert.file_path %>" target="_blank">
+                        <i class="fas fa-eye"></i>
+                    </a>
+                    <a href="<%= cert.file_path %>" download>
+                        <i class="fas fa-download"></i>
+                    </a>
+                <% } else { %>
+                    Pending
+                <% } %>
+            </td>
+        </tr>
+    <% }); %>
+
+<% }); %>
+</tbody>
+
+                </table>
+            </div>
+            <div id="summary-result" class="summary-box" style="display: none;"></div>
+        <% } %>
+    </div>
+    
+    <div id="grant-access-modal" class="modal">
+        <div class="modal-content">
+            <p>One more admin access will be granted.</p>
+            <div class="modal-buttons">
+                <form action="/admin/grant-access" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-primary">OK</button>
+                </form>
+                <button id="grant-cancel-btn" class="btn btn-secondary">CANCEL</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="delete-account-modal" class="modal">
+        <div class="modal-content">
+            <p>This action cannot be undone. Are you sure you want to permanently delete your account?</p>
+            <div class="modal-buttons">
+                <form action="/admin/delete-account" method="GET" style="display:inline;">
+                    <button type="submit" class="btn btn-danger">OK</button>
+                </form>
+                <button id="delete-cancel-btn" class="btn btn-secondary">CANCEL</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variables for selected classes
+        let selectedClasses = [];
+        <% if (locals.selectedClasses) { %>
+            selectedClasses = JSON.parse('<%- JSON.stringify(locals.selectedClasses) %>');
+        <% } %>
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const classSelectionForm = document.getElementById('class-selection-form');
+            const classSelectionError = document.getElementById('class-selection-error');
+
+            if (classSelectionForm && classSelectionError) {
+                const classCheckboxes = classSelectionForm.querySelectorAll('input[name="selectedClasses"]');
+
+                classSelectionForm.addEventListener('submit', (event) => {
+                    const hasSelectedClass = Array.from(classCheckboxes).some((checkbox) => checkbox.checked);
+
+                    if (!hasSelectedClass) {
+                        event.preventDefault();
+                        classSelectionError.style.display = 'block';
+                    }
+                });
+
+                classCheckboxes.forEach((checkbox) => {
+                    checkbox.addEventListener('change', () => {
+                        if (checkbox.checked) {
+                            classSelectionError.style.display = 'none';
+                        }
+                    });
+                });
+            }
+
+            if (selectedClasses.length > 0) {
+                const courseFilter = document.getElementById('course-filter');
+                const studentSearch = document.getElementById('student-search');
+                const studentsTable = document.getElementById('students-table');
+                const allCourseRows = studentsTable.querySelectorAll('.course-row');
+                const studentHeaders = studentsTable.querySelectorAll('.student-header');
+
+                const applyStudentFilters = () => {
+                    const selectedCourseId = courseFilter.value;
+                    const searchTerm = (studentSearch?.value || '').trim().toLowerCase();
+
+                    studentHeaders.forEach(header => {
+                        const regNumber = (header.dataset.regNumber || '').toLowerCase();
+                        const studentName = (header.dataset.studentName || '').toLowerCase();
+                        const studentMatchesSearch = !searchTerm || regNumber.includes(searchTerm) || studentName.includes(searchTerm);
+
+                        let visibleCourses = 0;
+                        allCourseRows.forEach(row => {
+                            if (row.dataset.regNumber !== header.dataset.regNumber) {
+                                return;
+                            }
+
+                            const courseMatches = selectedCourseId === 'all' || row.dataset.courseId === selectedCourseId;
+                            const shouldShowRow = studentMatchesSearch && courseMatches;
+                            row.style.display = shouldShowRow ? '' : 'none';
+
+                            if (shouldShowRow) {
+                                visibleCourses++;
+                            }
+                        });
+
+                        header.style.display = visibleCourses > 0 ? '' : 'none';
+                    });
+                };
+
+                courseFilter.addEventListener('change', applyStudentFilters);
+                studentSearch?.addEventListener('input', applyStudentFilters);
+            }
+        });
+
+        function showSummary() {
+            const summaryResult = document.getElementById('summary-result');
+            const studentsTable = document.getElementById('students-table');
+            const allRows = studentsTable.querySelectorAll('tbody tr');
+
+            const studentSummary = {};
+
+            allRows.forEach(row => {
+                if (row.style.display !== 'none') {
+                    const regNumber = row.dataset.regNumber;
+                    const filePathStatus = row.dataset.filePath;
+                    if (!studentSummary[regNumber]) {
+                        studentSummary[regNumber] = { uploaded: 0 };
+                    }
+                    if (filePathStatus === 'uploaded') {
+                        studentSummary[regNumber].uploaded++;
+                    }
+                }
+            });
+
+            let completedTwo = 0;
+            let completedOne = 0;
+            let pending = 0;
+
+            for (const regNumber in studentSummary) {
+                if (studentSummary[regNumber].uploaded === 2) {
+                    completedTwo++;
+                } else if (studentSummary[regNumber].uploaded === 1) {
+                    completedOne++;
+                } else {
+                    pending++;
+                }
+            }
+            
+            summaryResult.innerHTML = `
+                <div class="summary-box-header">
+                    <h4>Certificate Summary</h4>
+                    <p>Quick view of the currently visible student records.</p>
+                </div>
+                <div class="summary-stats-grid">
+                    <div class="summary-stat-card completed-two">
+                        <strong>${completedTwo}</strong>
+                        <span>Completed 2 courses</span>
+                    </div>
+                    <div class="summary-stat-card completed-one">
+                        <strong>${completedOne}</strong>
+                        <span>Completed 1 course</span>
+                    </div>
+                    <div class="summary-stat-card pending-all">
+                        <strong>${pending}</strong>
+                        <span>Both Pending</span>
+                    </div>
+                </div>
+                <button type="button" class="btn btn-secondary summary-box-close" onclick="closeSummary()">Close</button>
+            `;
+            summaryResult.style.display = 'block';
+        }
+
+        function closeSummary() {
+            const summaryResult = document.getElementById('summary-result');
+            summaryResult.style.display = 'none';
+        }
+
+        // Summary box click outside to close
+        document.addEventListener('click', (event) => {
+            const summaryBox = document.getElementById('summary-result');
+            const summaryButton = document.getElementById('show-summary-btn');
+            
+            if (
+                summaryBox &&
+                summaryButton &&
+                summaryBox.style.display === 'block' &&
+                !summaryBox.contains(event.target) &&
+                !summaryButton.contains(event.target)
+            ) {
+                summaryBox.style.display = 'none';
+            }
+        });
+
+        // Settings Dropdown Toggle
+        const settingsBtn = document.getElementById('settings-btn');
+        const dropdownContent = document.getElementById('dropdown-content');
+
+        if (settingsBtn && dropdownContent) {
+            settingsBtn.addEventListener('click', function(event) {
+                event.preventDefault();
+                event.stopPropagation();
+                dropdownContent.classList.toggle('show');
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!settingsBtn.contains(event.target) && !dropdownContent.contains(event.target)) {
+                    dropdownContent.classList.remove('show');
+                }
+            });
+        }
+
+        // Get modal elements
+        const grantAccessModal = document.getElementById('grant-access-modal');
+        const grantAccessBtn = document.getElementById('grant-access-btn');
+        const grantCancelBtn = document.getElementById('grant-cancel-btn');
+
+        const deleteAccountModal = document.getElementById('delete-account-modal');
+        const deleteAccountBtn = document.getElementById('delete-account-btn');
+        const deleteCancelBtn = document.getElementById('delete-cancel-btn');
+
+        // Grant Access Modal
+        if (grantAccessBtn && grantAccessModal) {
+            grantAccessBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                grantAccessModal.style.display = 'flex';
+            });
+        }
+
+        if (grantCancelBtn && grantAccessModal) {
+            grantCancelBtn.addEventListener('click', () => {
+                grantAccessModal.style.display = 'none';
+            });
+        }
+
+        // Delete Account Modal
+        if (deleteAccountBtn && deleteAccountModal) {
+            deleteAccountBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                deleteAccountModal.style.display = 'flex';
+            });
+        }
+
+        if (deleteCancelBtn && deleteAccountModal) {
+            deleteCancelBtn.addEventListener('click', () => {
+                deleteAccountModal.style.display = 'none';
+            });
+        }
+
+        // Hide modals when clicking outside
+        window.addEventListener('click', (event) => {
+            if (grantAccessModal && event.target === grantAccessModal) {
+                grantAccessModal.style.display = 'none';
+            }
+            if (deleteAccountModal && event.target === deleteAccountModal) {
+                deleteAccountModal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
